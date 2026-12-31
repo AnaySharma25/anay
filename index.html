@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sudeshna 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --rose: #e8527a; --deep-rose: #c0395a; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Lato', sans-serif; background: #0a0005; }
+
+  /* ═══ PAGES ═══ */
+  .page {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s ease; overflow: hidden;
+  }
+  .page.active { opacity: 1; pointer-events: all; }
+  .page.exit { opacity: 0; }
+
+  /* ═══ PETALS ═══ */
+  .petal-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .petal {
+    position: absolute; top: -40px; width: 12px; height: 16px;
+    background: radial-gradient(ellipse, #f9a8c9 0%, #e8527a 70%, transparent 100%);
+    border-radius: 50% 0 50% 0; opacity: 0.7;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ═══ PAGE 1 — COUNTDOWN ═══ */
+  #p1 { background: radial-gradient(ellipse at 50% 30%, #3a0025 0%, #1a000f 60%, #0a0005 100%); }
+  .stars { position: absolute; inset: 0; }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+  #p1 .top-text {
+    font-family: 'Dancing Script', cursive; font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #f9a8c9; letter-spacing: 2px; margin-bottom: 20px;
+    animation: fadeUp 1s ease both; z-index: 2;
+  }
+  .countdown-box {
+    z-index: 2; display: flex; flex-direction: column; align-items: center;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(232,82,122,0.3);
+    border-radius: 24px; padding: 40px 60px; backdrop-filter: blur(10px);
+    box-shadow: 0 0 60px rgba(232,82,122,0.15), inset 0 0 40px rgba(0,0,0,0.3);
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif; font-size: clamp(5rem, 18vw, 10rem);
+    color: #fff; line-height: 1;
+    text-shadow: 0 0 40px rgba(232,82,122,0.8), 0 0 80px rgba(232,82,122,0.4);
+    transition: all 0.3s ease;
+  }
+  .countdown-num.pulse { transform: scale(1.1); color: #f9a8c9; }
+  .countdown-label {
+    font-family: 'Lato', sans-serif; font-weight: 300; font-size: 0.9rem;
+    letter-spacing: 4px; color: rgba(249,168,201,0.6); margin-top: 8px; text-transform: uppercase;
+  }
+  #reveal-msg { display: none; flex-direction: column; align-items: center; z-index: 2; animation: fadeUp 0.8s ease both; }
+  #reveal-msg.show { display: flex; }
+  #reveal-msg h2 {
+    font-family: 'Dancing Script', cursive; font-size: clamp(2rem, 7vw, 4rem);
+    color: #f9a8c9; text-align: center; margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(232,82,122,0.6);
+  }
+  #reveal-msg p {
+    font-family: 'Lato', sans-serif; font-weight: 300;
+    font-size: clamp(0.9rem, 2vw, 1.1rem); color: rgba(255,230,240,0.75);
+    text-align: center; line-height: 1.9; max-width: 480px; margin-bottom: 36px; padding: 0 16px;
+  }
+
+  /* ═══ BUTTON ═══ */
+  .btn {
+    position: relative; z-index: 2; font-family: 'Dancing Script', cursive; font-size: 1.2rem;
+    color: white; background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    border: none; border-radius: 50px; padding: 14px 44px; cursor: pointer;
+    letter-spacing: 1px; box-shadow: 0 8px 32px rgba(232,82,122,0.4), 0 2px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s ease; overflow: hidden;
+  }
+  .btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent); border-radius: 50px; }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 40px rgba(232,82,122,0.55); }
+  .btn:active { transform: scale(0.97); }
+
+  /* ═══ PAGE 2 — CAKE ═══ */
+  #p2 { background: linear-gradient(160deg, #1a000f 0%, #2d0018 50%, #1a0010 100%); }
+  #p2 .page-title {
+    font-family: 'Dancing Script', cursive; font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #f9a8c9; margin-bottom: 8px; z-index: 2;
+    animation: fadeUp 0.8s ease both; text-shadow: 0 0 20px rgba(232,82,122,0.5);
+  }
+  #p2 .page-sub {
+    font-family: 'Lato', sans-serif; font-weight: 300; color: rgba(255,200,220,0.5);
+    font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 28px; z-index: 2; animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .cake-wrapper { position: relative; z-index: 2; animation: fadeUp 0.8s 0.2s ease both; cursor: pointer; }
+  .cake-wrapper:hover #cakeSvg { transform: scale(1.03); }
+  #cakeSvg { transition: transform 0.3s ease; filter: drop-shadow(0 10px 30px rgba(232,82,122,0.4)); }
+  .flame { transform-origin: 50% 100%; animation: flicker 0.5s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scaleX(1) scaleY(1) rotate(-2deg); } to { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); } }
+  .cut-text {
+    font-family: 'Lato', sans-serif; font-weight: 300; color: rgba(255,200,220,0.5);
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-top: 10px; z-index: 2; animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .confetti-piece {
+    position: fixed; pointer-events: none; z-index: 99; border-radius: 2px;
+    animation: confettiFly 1.5s ease-out forwards;
+  }
+  @keyframes confettiFly {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(200px) rotate(720deg) translateX(var(--cx)); opacity: 0; }
+  }
+  #p2 .msg-after { display: none; flex-direction: column; align-items: center; z-index: 2; animation: fadeUp 0.8s ease both; text-align: center; }
+  #p2 .msg-after.show { display: flex; }
+  #p2 .msg-after p { font-family: 'Lato', sans-serif; font-weight: 300; color: rgba(255,230,240,0.8); font-size: clamp(0.95rem, 2vw, 1.15rem); line-height: 2; max-width: 460px; margin-bottom: 32px; padding: 0 16px; }
+  #p2 .msg-after h3 { font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem, 4vw, 2.4rem); color: #f9a8c9; margin-bottom: 14px; text-shadow: 0 0 20px rgba(232,82,122,0.4); }
+
+  /* ═══ PAGE 3 — GALLERY ═══ */
+  #p3 { background: linear-gradient(160deg, #0a0005 0%, #200010 50%, #120008 100%); overflow-y: auto; justify-content: flex-start; padding: clamp(24px, 5vh, 52px) 16px 34px; }
+  #p3 .gallery-title { font-family: 'Dancing Script', cursive; font-size: clamp(2rem, 8vw, 3.2rem); color: #f9a8c9; text-align: center; margin-bottom: 6px; z-index: 2; width: 100%; text-shadow: 0 0 30px rgba(232,82,122,0.5); }
+  #p3 .gallery-sub { font-family: 'Dancing Script', cursive; font-size: clamp(0.95rem, 3.8vw, 1.2rem); color: rgba(255,180,210,0.6); text-align: center; margin: 0 0 20px; font-style: italic; }
+  .photo-grid { display: block; width: min(100%, 460px); margin: 0 auto; touch-action: pan-y; }
+  .photo-card { display: none; border-radius: 16px; overflow: hidden; background: #fff8f0; border: 8px solid #fff8f0; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .photo-card.active-photo { display: block; animation: fadeUp 0.35s ease both; }
+  .photo-img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; background: linear-gradient(135deg,#3a0025,#1a000f); }
+  .photo-card .caption { min-height: 52px; padding: 12px 8px 6px; font-family: 'Dancing Script', cursive; font-size: clamp(1rem, 4vw, 1.25rem); color: #422033; text-align: center; }
+  .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 16px auto 0; width: min(100%, 460px); }
+  .gallery-controls .btn { padding: 11px 22px; font-family: 'Lato', sans-serif; font-size: 0.9rem; min-width: 112px; }
+  .gallery-count { color: rgba(255,220,235,0.85); font-size: 0.95rem; letter-spacing: 1px; min-width: 54px; text-align: center; }
+  #p3 .btn-wrap { margin-top: 22px; margin-bottom: 18px; z-index: 2; }
+  @media (max-width: 600px) {
+    #p3 { padding: 26px 14px 28px; }
+    #p3 .gallery-sub { margin-bottom: 16px; }
+    .photo-grid { width: min(100%, 390px); }
+    .photo-img { aspect-ratio: 4 / 4.5; }
+    .gallery-controls { gap: 10px; }
+    .gallery-controls .btn { min-width: 0; padding: 12px 18px; }
+  }
+
+  /* ═══ PAGE 4 — LETTER (scrollable with visible scrollbar) ═══ */
+  #p4 {
+    background: linear-gradient(160deg, #120008 0%, #1e000d 50%, #0a0005 100%);
+    overflow: hidden;
+    padding: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+  .letter-page-inner {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px 100px;
+    /* custom scrollbar — always visible */
+    scrollbar-width: thin;
+    scrollbar-color: #e8527a rgba(232,82,122,0.1);
+  }
+  .letter-page-inner::-webkit-scrollbar {
+    width: 8px;
+  }
+  .letter-page-inner::-webkit-scrollbar-track {
+    background: rgba(232,82,122,0.08);
+    border-radius: 4px;
+  }
+  .letter-page-inner::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e8527a, #c0395a);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .letter-page-inner::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f07090, #e8527a);
+  }
+  .letter-wrap {
+    max-width: 640px; width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,82,122,0.2);
+    border-radius: 24px;
+    padding: clamp(28px, 6vw, 52px);
+    box-shadow: 0 0 80px rgba(232,82,122,0.08), inset 0 0 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(6px);
+    animation: fadeUp 0.8s ease both;
+    position: relative;
+  }
+  .letter-wrap::before {
+    content: '\275D'; position: absolute; top: 16px; left: 20px;
+    font-size: 5rem; color: rgba(232,82,122,0.07);
+    font-family: 'Playfair Display', serif; line-height: 1;
+  }
+  .letter-date { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 0.8rem; letter-spacing: 3px; color: rgba(232,82,122,0.5); text-transform: uppercase; text-align: right; margin-bottom: 24px; }
+  .letter-salutation { font-family: 'Dancing Script', cursive; font-size: clamp(1.5rem, 4vw, 2.2rem); color: #f9a8c9; margin-bottom: 20px; }
+  .letter-body { font-family: 'Lato', sans-serif; font-weight: 300; font-size: clamp(0.9rem, 2vw, 1.05rem); color: rgba(255,220,235,0.75); line-height: 2.1; }
+  .letter-body p { margin-bottom: 18px; }
+  .letter-sign { font-family: 'Dancing Script', cursive; font-size: clamp(1.3rem, 3vw, 1.8rem); color: #f9a8c9; margin-top: 28px; text-align: right; }
+  .scroll-hint {
+    margin-top: 16px; width: 100%; max-width: 640px; text-align: center;
+    font-family: 'Lato', sans-serif; font-weight: 300;
+    font-size: 0.75rem; letter-spacing: 2px; color: rgba(232,82,122,0.4);
+    text-transform: uppercase; animation: scrollBob 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollBob { 0%,100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(5px); opacity: 0.8; } }
+  .letter-btn-wrap { margin-top: 32px; padding-bottom: 20px; }
+
+  /* ═══ PAGE 5 — ENDING ═══ */
+  #p5 { background: radial-gradient(ellipse at 50% 50%, #2d0018 0%, #0a0005 70%); }
+  .ending-hearts { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .big-heart { position: absolute; opacity: 0; animation: floatHeart ease-in infinite; }
+  @keyframes floatHeart {
+    0%   { opacity: 0; transform: translateY(100vh) scale(0.5) rotate(-10deg); }
+    20%  { opacity: 0.8; }
+    80%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-20vh) scale(1.2) rotate(10deg); }
+  }
+  .ending-main { z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px; }
+  .ending-emoji { font-size: 4rem; margin-bottom: 16px; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .ending-main h1 { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 5rem); color: #f9a8c9; text-shadow: 0 0 40px rgba(232,82,122,0.7), 0 0 80px rgba(232,82,122,0.3); margin-bottom: 10px; animation: fadeUp 0.8s ease both; }
+  .ending-main h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.2rem, 3vw, 1.8rem); color: rgba(255,200,220,0.7); margin-bottom: 28px; animation: fadeUp 0.8s 0.2s ease both; }
+  .ending-main p { font-family: 'Lato', sans-serif; font-weight: 300; font-size: clamp(0.95rem, 2vw, 1.1rem); color: rgba(255,210,230,0.6); max-width: 420px; line-height: 2; animation: fadeUp 0.8s 0.4s ease both; margin-bottom: 36px; }
+  .ending-badge { border: 1px solid rgba(232,82,122,0.3); border-radius: 50px; padding: 12px 32px; font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: rgba(249,168,201,0.7); background: rgba(232,82,122,0.06); letter-spacing: 1px; animation: fadeUp 0.8s 0.6s ease both; }
+
+  /* ═══ MUSIC BAR ═══ */
+  #musicBar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(10,0,5,0.92); border-top: 1px solid rgba(232,82,122,0.2);
+    backdrop-filter: blur(12px); display: none; align-items: center; gap: 14px; padding: 10px 20px;
+  }
+  #musicBar.show { display: flex; }
+  #musicBar .song-icon { font-size: 1.2rem; animation: spin 3s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #musicBar .song-name { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 0.82rem; color: rgba(249,168,201,0.7); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #musicBar .music-toggle { background: rgba(232,82,122,0.15); border: 1px solid rgba(232,82,122,0.3); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; color: #f9a8c9; transition: all 0.2s; flex-shrink: 0; }
+  #musicBar .music-toggle:hover { background: rgba(232,82,122,0.3); }
+
+
+  /* ═══ BIRTHDAY PHONE UNLOCK PAGE ═══ */
+  #pLock { background: radial-gradient(ellipse at 50% 45%, #42102f 0%, #260018 48%, #10000b 100%); }
+  #pLock::before, #pLock::after { content:''; position:absolute; width:min(90vw,760px); aspect-ratio:1; border:1px solid rgba(249,168,201,.08); border-radius:50%; pointer-events:none; }
+  #pLock::after { width:min(72vw,590px); }
+  .lock-content { z-index:2; width:min(92vw,420px); min-height: min(650px, 86vh); display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:flex-start; padding:38px 24px 26px; border:1px solid rgba(249,168,201,.18); border-radius:32px; background:rgba(75,25,57,.52); box-shadow:0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04); backdrop-filter:blur(16px); }
+  .lock-icon { font-size:1.65rem; margin-bottom:18px; color:#f9a8c9; filter:drop-shadow(0 0 18px rgba(232,82,122,.5)); }
+  .lock-title { font-family:'Playfair Display',serif; color:#fff0f6; font-size:clamp(1.8rem,6vw,2.25rem); font-weight:700; margin:18px 0 8px; }
+  .lock-subtitle { color:rgba(255,230,242,.78); font-size:.95rem; margin-bottom:28px; }
+  .lock-date { color:#f9d7e6; font-family:'Lato',sans-serif; font-size:1.25rem; letter-spacing:12px; padding-left:12px; min-height:35px; margin-bottom:14px; text-shadow:0 0 20px rgba(232,82,122,.45); }
+  .lock-hint { color:rgba(249,168,201,.72); font-size:.72rem; letter-spacing:1.2px; text-transform:none; margin-bottom:22px; }
+  .lock-keypad { display:grid; grid-template-columns:repeat(3, 72px); gap:12px; justify-content:center; }
+  .lock-key { width:72px; height:66px; border-radius:50%; border:1px solid rgba(249,168,201,.24); background:rgba(255,255,255,.055); color:#fff; font-family:'Lato',sans-serif; font-size:1.45rem; cursor:pointer; transition:.2s; backdrop-filter:blur(8px); }
+  .lock-key small { display:block; color:rgba(249,218,232,.65); font-size:.48rem; letter-spacing:1.5px; margin-top:2px; }
+  .lock-key:hover { background:rgba(232,82,122,.25); transform:scale(1.04); }
+  .lock-key:active { transform:scale(.94); }
+  .lock-message { min-height:24px; margin-top:25px; color:#f9c5da; font-size:.82rem; }
+  .lock-back { display:none; }
+  @media(max-width:380px) { .lock-content { min-height:auto; padding:28px 16px 22px; } .lock-keypad { grid-template-columns:repeat(3,64px); gap:9px; } .lock-key { width:64px; height:60px; } }
+
+  /* ═══ UTILS ═══ */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SONG — Replace YOUR_SONG_FILE.mp3 with your song filename
+     Keep the song file in the same folder as this HTML file
+══════════════════════════════════════ -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- Music Bar -->
+<div id="musicBar">
+  <span class="song-icon">♫</span>
+  <span class="song-name" id="songNameDisplay">🎵 Birthday Music...</span>
+  <div class="music-toggle" onclick="toggleMusic()" id="musicToggleBtn">⏸</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — COUNTDOWN
+══════════════════════════════════════ -->
+<div class="page active" id="p1">
+  <div class="stars" id="starsLayer"></div>
+  <div class="petal-layer" id="petalLayer1"></div>
+
+  <div id="countingState" style="display:flex;flex-direction:column;align-items:center;z-index:2;">
+    <div class="top-text">Something very special is coming for you...</div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="countNum">5</div>
+      <div class="countdown-label">seconds</div>
+    </div>
+  </div>
+
+  <div id="reveal-msg">
+    <h2>✨ Happy Birthday,<br>Sudeshna! ✨</h2>
+    <p>
+      A little surprise made especially for you.<br>
+      Wishing you a day full of smiles, laughter and lovely memories.<br>
+      Hope this year brings you lots of happiness and success!
+    </p>
+    <button class="btn" onclick="goToPage('p2')">Let's Continue 🎂</button>
+  </div>
+</div>
+
+
+
+<!-- ══════════════════════════════════════
+     BIRTHDAY DATE UNLOCK — PHONE STYLE
+══════════════════════════════════════ -->
+<div class="page" id="pLock">
+  <div class="petal-layer" id="petalLayerLock"></div>
+  <div class="lock-content">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">A Little Birthday Surprise</div>
+    <div class="lock-subtitle">Enter your birthday to open your surprise ✨</div>
+    <div class="lock-date" id="lockDateDisplay">••••••••</div>
+    <div class="lock-hint">Enter your birthdate · DDMMYYYY</div>
+    <div class="lock-keypad">
+      <button class="lock-key" onclick="pressLockKey('1')">1<small>&nbsp;</small></button>
+      <button class="lock-key" onclick="pressLockKey('2')">2<small>ABC</small></button>
+      <button class="lock-key" onclick="pressLockKey('3')">3<small>DEF</small></button>
+      <button class="lock-key" onclick="pressLockKey('4')">4<small>GHI</small></button>
+      <button class="lock-key" onclick="pressLockKey('5')">5<small>JKL</small></button>
+      <button class="lock-key" onclick="pressLockKey('6')">6<small>MNO</small></button>
+      <button class="lock-key" onclick="pressLockKey('7')">7<small>PQRS</small></button>
+      <button class="lock-key" onclick="pressLockKey('8')">8<small>TUV</small></button>
+      <button class="lock-key" onclick="pressLockKey('9')">9<small>WXYZ</small></button>
+      <button class="lock-key" onclick="clearLockPin()">C<small>CLEAR</small></button>
+      <button class="lock-key" onclick="pressLockKey('0')">0<small>&nbsp;</small></button>
+      <button class="lock-key" onclick="backspaceLockPin()">⌫<small>DELETE</small></button>
+    </div>
+    <div class="lock-message" id="lockMessage">Enter 8 digits to unlock your surprise ✨</div>
+    <button class="lock-back" onclick="goToPage('p1')">← Go back</button>
+  </div>
+</div>
+
+<div class="page" id="p2">
+  <div class="petal-layer" id="petalLayer2"></div>
+
+  <div id="preCutState" style="display:flex;flex-direction:column;align-items:center;">
+    <div class="page-title">Cut the Cake, Sudeshna! 🕯️</div>
+    <div class="page-sub">Click on the cake</div>
+    <div class="cake-wrapper" onclick="cutCake()">
+      <svg id="cakeSvg" width="220" height="240" viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="110" cy="218" rx="90" ry="12" fill="#4a1030" opacity="0.4"/>
+        <rect x="30" y="150" width="160" height="65" rx="10" fill="#c0395a"/>
+        <rect x="30" y="150" width="160" height="20" rx="0" fill="#e8527a" opacity="0.5"/>
+        <rect x="50" y="98" width="120" height="58" rx="8" fill="#d4486a"/>
+        <rect x="50" y="98" width="120" height="18" rx="0" fill="#f07090" opacity="0.4"/>
+        <rect x="72" y="58" width="76" height="46" rx="6" fill="#e86080"/>
+        <path d="M30 160 Q45 172 60 162 Q75 172 90 162 Q105 172 120 162 Q135 172 150 162 Q165 172 180 162 Q190 156 190 150 L30 150 Z" fill="white" opacity="0.15"/>
+        <path d="M50 108 Q62 118 74 108 Q86 118 98 108 Q110 118 122 108 Q134 118 146 108 Q158 114 170 108 L170 98 L50 98 Z" fill="white" opacity="0.15"/>
+        <circle cx="70" cy="175" r="6" fill="#f9a8c9" opacity="0.7"/>
+        <circle cx="110" cy="180" r="5" fill="#ffd6e8" opacity="0.6"/>
+        <circle cx="150" cy="175" r="6" fill="#f9a8c9" opacity="0.7"/>
+        <path d="M104 130 C104 127 108 124 110 127 C112 124 116 127 116 130 C116 135 110 140 110 140 C110 140 104 135 104 130Z" fill="#fff" opacity="0.3"/>
+        <rect x="86" y="32" width="8" height="28" rx="4" fill="#ffd6e8"/>
+        <ellipse class="flame" cx="90" cy="28" rx="5" ry="8" fill="#FFD700" opacity="0.9"/>
+        <ellipse class="flame" cx="90" cy="30" rx="3" ry="5" fill="#FF6B00" opacity="0.7"/>
+        <rect x="104" y="26" width="8" height="34" rx="4" fill="#f9a8c9"/>
+        <ellipse class="flame" cx="108" cy="21" rx="5" ry="8" fill="#FFD700" opacity="0.9" style="animation-delay:0.15s"/>
+        <ellipse class="flame" cx="108" cy="23" rx="3" ry="5" fill="#FF6B00" opacity="0.7" style="animation-delay:0.15s"/>
+        <rect x="122" y="32" width="8" height="28" rx="4" fill="#ffd6e8"/>
+        <ellipse class="flame" cx="126" cy="28" rx="5" ry="8" fill="#FFD700" opacity="0.9" style="animation-delay:0.3s"/>
+        <ellipse class="flame" cx="126" cy="30" rx="3" ry="5" fill="#FF6B00" opacity="0.7" style="animation-delay:0.3s"/>
+        <text x="45" y="195" font-size="14" opacity="0.5">✦</text>
+        <text x="160" y="195" font-size="12" opacity="0.4">✦</text>
+      </svg>
+    </div>
+    <div class="cut-text">👆 Tap on the cake</div>
+  </div>
+
+  <div class="msg-after" id="p2MsgAfter">
+    <h3>🎉 Make a Birthday Wish, Sudeshna! 🎉</h3>
+    <p>
+      Hope your year is as sweet as this cake,<br>
+      full of fun, laughter and new adventures.<br>
+      Have the best birthday! 🍰🎉
+    </p>
+    <button class="btn" onclick="goToPage('p3')">Our Memories 📸</button>
+  </div>
+</div>
+
+
+<div class="page" id="p3">
+  <div class="gallery-title">Beautiful Memories 📸</div>
+  <div class="gallery-sub">"A collection of little moments and happy memories..."</div>
+
+  <div class="photo-grid" id="photoGallery" aria-live="polite">
+    <div class="photo-card active-photo">
+      <img class="photo-img" src="Image 1.jpeg" alt="Memory 1" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Cuteness overloaded, innocence unmatched! 🥹💕 💫</div>
+    </div>
+    <div class="photo-card">
+      <img class="photo-img" src="Image 2.jpg" alt="Memory 2" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Pretty face, prettier soul! ✨ 🌸</div>
+    </div>
+    <div class="photo-card">
+      <img class="photo-img" src="Image 3.jpg" alt="Memory 3" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Too gorgeous to be described in words! 😍</div>
+    </div>
+    <div class="photo-card">
+      <img class="photo-img" src="Image 4.jpg" alt="Memory 4" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Beauty, cuteness & charm, all in one girl! 🦋</div>
+    </div>
+    <div class="photo-card">
+      <img class="photo-img" src="Image 5.jpeg" alt="Memory 5" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Your smile is the most beautiful thing in the world 🎈</div>
+    </div>
+    <div class="photo-card">
+      <img class="photo-img" src="Image 6.jpeg" alt="Memory 6" onerror="this.style.background='linear-gradient(135deg,#3a0025,#1a000f)'">
+      <div class="caption">Hotness with a touch of elegance! ❤️‍🔥</div>
+    </div>
+  </div>
+  <div class="gallery-controls">
+    <button class="btn" type="button" onclick="changeGalleryPhoto(-1)">← Previous</button>
+    <span class="gallery-count" id="galleryCount">01 / 06</span>
+    <button class="btn" type="button" onclick="changeGalleryPhoto(1)">Next →</button>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="btn" onclick="goToPage('p4')">A Birthday Note for You 💌</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — LETTER  (scrollable)
+     Write your letter below inside the <p> tags
+══════════════════════════════════════ -->
+<div class="page" id="p4">
+  <div class="letter-page-inner" id="letterScroll">
+
+    <div class="letter-wrap">
+      <div class="letter-date" id="letterDate"></div>
+      <div class="letter-salutation">Dear Sudeshna,</div>
+      <div class="letter-body">
+        <p>
+         Dear Special Girl, ❤️
+        </p>
+        <p>
+          I don't know how to put everything into words, but I just want you to know that you're genuinely one of the most special people in my life.
+        </p>
+        <p>
+          We've had our beautiful moments, endless laughs, stupid fights, misunderstandings and countless arguments. Sometimes we annoyed each other, sometimes we made each other smile, but somehow we're still here, making more memories together.
+        </p>
+        <p>
+          I made this little website just for you because you deserve something special on your special day. I hope whenever you look at it, you smile and remember that someone genuinely wishes the best for you.
+        </p>
+        <p>
+          As you enter your 20s, I wish you endless happiness, success, love and all the beautiful things life has to offer.
+        </p>
+        <p>
+          Never stop smiling, never doubt your worth, and never forget how special you are.
+        </p>
+        <p>
+          **Thank you for being you. I'm really glad our paths crossed.**
+        </p>
+        <p>
+          Happy 20th Birthday, Beautiful! ❤️🫂
+        </p>
+        <p>
+                    *With lots of love and a little bit of kalesh forever. 😂❤️*
+        </p>
+      </div>
+      <div class="letter-sign">
+        Best Wishes,<br>
+        Anay 😊
+      </div>
+    </div>
+
+    <div class="scroll-hint">▼ &nbsp; Scroll down &nbsp; ▼</div>
+
+    <div class="letter-btn-wrap">
+      <button class="btn" onclick="goToPage('p5')">One Last Surprise 🌟</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — ENDING
+══════════════════════════════════════ -->
+<div class="page" id="p5">
+  <div class="ending-hearts" id="endingHearts"></div>
+  <div class="petal-layer" id="petalLayer5"></div>
+
+  <div class="ending-main">
+    <div class="ending-emoji">🎁</div>
+    <h1>Happy Birthday!</h1>
+    <h2>Happy Birthday, Sudeshna!</h2>
+    <p>
+      May your day be filled with laughter and beautiful surprises.<br>
+      Keep smiling, keep growing and keep being awesome.<br>
+      Wishing you an incredible year ahead!<br><br>
+      <span style="color:#f9a8c9;">Have the happiest birthday! 🎉✨</span>
+    </p>
+    <div class="ending-badge">🌸 A Friend Is Wishing You The Best 🌸</div>
+  </div>
+</div>
+
+<script>
+// ─── STARS ───────────────────────────────────────────
+const starsLayer = document.getElementById('starsLayer');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random()*2.5+0.5;
+  s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*4}s;`;
+  starsLayer.appendChild(s);
+}
+
+// ─── PETALS ──────────────────────────────────────────
+function createPetals(id, n) {
+  const layer = document.getElementById(id);
+  if (!layer) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const sz = Math.random()*10+6;
+    p.style.cssText = `width:${sz}px;height:${sz*1.3}px;left:${Math.random()*100}%;animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*8}s;opacity:${Math.random()*0.5+0.3};`;
+    layer.appendChild(p);
+  }
+}
+createPetals('petalLayer1', 18);
+createPetals('petalLayer2', 12);
+createPetals('petalLayerLock', 16);
+createPetals('petalLayer5', 25);
+
+// ─── DATE ─────────────────────────────────────────────
+const d = new Date();
+document.getElementById('letterDate').textContent = d.toLocaleDateString('en-IN', {year:'numeric',month:'long',day:'numeric'});
+
+// ─── COUNTDOWN ───────────────────────────────────────
+let cnt = 5;
+const countNum = document.getElementById('countNum');
+const countingState = document.getElementById('countingState');
+const revealMsg = document.getElementById('reveal-msg');
+revealMsg.classList.remove('show');
+
+function runCountdown() {
+  countNum.classList.add('pulse');
+  setTimeout(() => countNum.classList.remove('pulse'), 300);
+  if (cnt <= 0) {
+    countingState.style.transition = 'all 0.6s ease';
+    countingState.style.opacity = '0';
+    countingState.style.transform = 'scale(0.8)';
+    setTimeout(() => { countingState.style.display = 'none'; goToPage('pLock'); }, 600);
+    return;
+  }
+  cnt--;
+  countNum.textContent = cnt === 0 ? '🎉' : cnt;
+  setTimeout(runCountdown, 900);
+}
+setTimeout(runCountdown, 800);
+
+
+// ─── BIRTHDAY DATE PHONE UNLOCK ───────────────────────
+// Birthday passcode: 01 January 2007 (DDMMYYYY).
+const BIRTHDAY_PIN = "01012007";
+let enteredBirthdayPin = '';
+
+function updateLockDisplay() {
+  const display = document.getElementById('lockDateDisplay');
+  display.textContent = enteredBirthdayPin.length ? enteredBirthdayPin : '••••••••';
+}
+function pressLockKey(number) {
+  if (enteredBirthdayPin.length >= 8) return;
+  enteredBirthdayPin += number;
+  updateLockDisplay();
+  if (enteredBirthdayPin.length === 8) checkBirthdayPin();
+}
+function clearLockPin() {
+  enteredBirthdayPin = '';
+  updateLockDisplay();
+  document.getElementById('lockMessage').textContent = 'Enter 8 digits to unlock your surprise ✨';
+}
+function backspaceLockPin() {
+  enteredBirthdayPin = enteredBirthdayPin.slice(0, -1);
+  updateLockDisplay();
+  document.getElementById('lockMessage').textContent = 'Enter your birthdate · DDMMYYYY';
+}
+function checkBirthdayPin() {
+  const message = document.getElementById('lockMessage');
+    if (enteredBirthdayPin === BIRTHDAY_PIN) {
+    message.textContent = 'Unlocked! Welcome, birthday girl 💖';
+    document.querySelector('.lock-icon').textContent = '🔓';
+    setTimeout(() => {
+      enteredBirthdayPin = '';
+      updateLockDisplay();
+      document.querySelector('.lock-icon').textContent = '🔒';
+      goToPage('p1');
+      revealMsg.classList.add('show');
+    }, 900);
+  } else {
+    message.textContent = 'Oops! That date is not correct. Try again 💕';
+    const display = document.getElementById('lockDateDisplay');
+    display.animate([{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}], {duration:260});
+    setTimeout(clearLockPin, 900);
+  }
+}
+
+// ─── ONE-PHOTO-AT-A-TIME MEMORY GALLERY ──────────────
+let currentGalleryPhoto = 0;
+function showGalleryPhoto(index) {
+  const cards = Array.from(document.querySelectorAll('#photoGallery .photo-card'));
+  if (!cards.length) return;
+  currentGalleryPhoto = (index + cards.length) % cards.length;
+  cards.forEach((card, i) => card.classList.toggle('active-photo', i === currentGalleryPhoto));
+  document.getElementById('galleryCount').textContent =
+    String(currentGalleryPhoto + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+}
+function changeGalleryPhoto(direction) {
+  showGalleryPhoto(currentGalleryPhoto + direction);
+}
+// Swipe left/right on the photo to move between memories on phones.
+(function enableGallerySwipe() {
+  const gallery = document.getElementById('photoGallery');
+  if (!gallery) return;
+  let touchStartX = 0;
+  gallery.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+  gallery.addEventListener('touchend', event => {
+    const deltaX = event.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(deltaX) > 45) changeGalleryPhoto(deltaX < 0 ? 1 : -1);
+  }, {passive:true});
+})();
+
+// ─── PAGE TRANSITION ─────────────────────────────────
+function goToPage(id) {
+  const curr = document.querySelector('.page.active');
+  const next = document.getElementById(id);
+  if (!next) return;
+  curr.classList.add('exit');
+  setTimeout(() => {
+    curr.classList.remove('active', 'exit');
+    next.classList.add('active');
+    const scroll = document.getElementById('letterScroll');
+    if (scroll) scroll.scrollTop = 0;
+  }, 700);
+  if (id === 'p5') spawnEndingHearts();
+}
+
+// ─── CAKE CUT ────────────────────────────────────────
+let cakeCut = false;
+function cutCake() {
+  if (cakeCut) return;
+  cakeCut = true;
+  const colors = ['#e8527a','#f9a8c9','#d4a857','#fff','#ff6b9d','#ffd6e8'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${40+Math.random()*20}%;top:${30+Math.random()*20}%;background:${colors[Math.floor(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-delay:${Math.random()*0.4}s;--cx:${(Math.random()-0.5)*300}px;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2500);
+  }
+  tryPlayMusic();
+  const pre = document.getElementById('preCutState');
+  const after = document.getElementById('p2MsgAfter');
+  pre.style.transition = 'all 0.5s ease';
+  pre.style.opacity = '0'; pre.style.transform = 'scale(0.8)';
+  setTimeout(() => { pre.style.display = 'none'; after.classList.add('show'); }, 500);
+}
+
+// ─── MUSIC ───────────────────────────────────────────
+function tryPlayMusic() {
+  const audio = document.getElementById('bgMusic');
+  const src = audio.querySelector('source');
+  if (!src || src.src.includes('YOUR_SONG_FILE')) return;
+  audio.play().then(() => {
+    document.getElementById('musicBar').classList.add('show');
+  }).catch(() => {});
+}
+function toggleMusic() {
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicToggleBtn');
+  if (audio.paused) { audio.play(); btn.textContent = '⏸'; }
+  else              { audio.pause(); btn.textContent = '▶'; }
+}
+
+// ─── ENDING HEARTS ───────────────────────────────────
+function spawnEndingHearts() {
+  const layer = document.getElementById('endingHearts');
+  ['💕','💖','🌹','✨','💗','🌸','💓','⭐'].forEach(em => {
+    for (let j = 0; j < 3; j++) {
+      const h = document.createElement('div');
+      h.className = 'big-heart'; h.textContent = em;
+      h.style.cssText = `left:${Math.random()*90}%;font-size:${Math.random()*2+1.2}rem;animation-duration:${Math.random()*6+5}s;animation-delay:${Math.random()*8}s;`;
+      layer.appendChild(h);
+    }
+  });
+}
+</script>
+</body>
+</html>
